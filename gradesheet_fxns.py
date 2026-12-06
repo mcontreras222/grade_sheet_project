@@ -78,11 +78,14 @@ def save_with_identifier(img, src_filename, out_dir, count):
     img.save(os.path.join(out_dir, f))
 
 # call this save function after resizing and filtering
-def save_cells(cells_d, ys, src_filename, out_dir):
+def save_cells(cells_d, ys, src_filename, out_dir, out_dir2, threshold):
     count = 0
     for key in key_list(cells_d, ys):  # key = tuple like (r,c)
         count+=1
-        save_with_identifier(cells_d[key], src_filename, out_dir, count)
+        if threshold[key] == 1:
+            save_with_identifier(cells_d[key], src_filename, out_dir, count)
+        else:
+            save_with_identifier(cells_d[key], src_filename, out_dir2, count)
 
 # The following functions are from Claude.
 
